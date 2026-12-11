@@ -52,9 +52,9 @@ header {
     z-index: 9999;
 }
 
-.brand.scroll
-{
+.scroll {
     color: #202020;
+    transition: background-color .3s ease 0s;
 }
 
 .cart-icon {
@@ -187,16 +187,6 @@ header {
     /*box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px;*/
     background-color: #fff;
     transition: background-color .3s ease 0s;
-}
-
-.brand  {
-    font-size: 24px; 
-    font-weight: 700; 
-    height: auto; 
-    letter-spacing: -1px; 
-    text-decoration: none; 
-    position: relative;
-    color: #202020;
 }
 
 .menu {

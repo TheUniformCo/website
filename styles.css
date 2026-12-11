@@ -42,14 +42,19 @@ header {
 
 
 .brand  {
-    font-size: 24px; 
+    font-size: 20px; 
     font-weight: 700; 
     height: auto; 
     letter-spacing: -1px; 
     text-decoration: none; 
     position: relative;
-    color: #202020;
+    color: #fff;
     z-index: 9999;
+}
+
+.brand.scroll
+{
+    color: #202020;
 }
 
 .cart-icon {

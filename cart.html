@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-scroll="0">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>the uniform co.</title>
+    <meta name="description" content="Exclusive everyday essentials. Shop custom t-shirts, hoodies, sweats, accessories and more.">
+    <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+    <link href="images/apple-touch-icon.png" rel="apple-touch-icon"/>
+    <link href="images/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+    <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+</head>
+<body>
+    <header class="">
+        <a href="/" aria-current="page" class="brand">threaday</a>
+        <div style="display: flex; gap: 24px; height: auto; z-index: 9999; align-items: center;">
+          <button onclick="window.location.href='/cart';" class="cart-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#202020" class="bi bi-bag" viewBox="0 0 16 16"stroke-width="1">
+                  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+              </svg>
+          </button>
+          <div class="button">
+            <svg width="24px" height="30px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <line x1="0" y1="17" x2="48" y2="17" stroke-width="3" />
+                <line x1="0" y1="31" x2="48" y2="31" stroke-width="3" />
+              </g>
+              
+              <g>
+                <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
+                <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+        </div>
+    </header>
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li>About</li>
+            <li>Collection</li>
+            <li>Artists</li>
+        </ul>
+    </nav>
+
+    <section style="height: 100vh; padding: 36px; display: grid; place-items: center;">
+        <div style="background-color: white; border: 1.75px solid #202020; box-shadow: 15px 15px 0 -1.5px white, 15px 15px #202020; height: fit-content; padding: 16px;border-radius: 6px;">
+            <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 16px; line-height: 1.2;">Oops! Nothing to see here</h2>
+            <p style="font-size: 14px;">There are no items in your cart. Continue shopping</p>
+        </div>
+    </section>
+
+    <footer class="txt-sect" style="background-color: #fff; color: #202020;">
+      
+      <div id="copyright"></div>
+      <div style="display: flex; gap: 12px; height: auto; justify-content: center; align-items: center; margin-top: 24px;"><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 8px;" src="/assets/icons/apple-pay.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 0px 8px;" src="/assets/icons/visa.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 10px;" src="/assets/icons/mastercard.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 8px;" src="/assets/icons/google-pay.svg" alt=""></div>
+    </footer>
+    <script>
+      const paragraph = `
+      <p>
+        &#169; ${new Date().getFullYear()} threaday
+      </p>
+    `;
+
+      document.getElementById('copyright').innerHTML = paragraph;
+    </script>
+    <script>
+        const button = document.querySelector('.button');
+        const menu = document.querySelector('.sidebar');
+    
+        button.addEventListener('click', () => {
+          button.classList.toggle('-menu-open');
+          menu.classList.toggle('open');
+     
+        })
+    </script>
+    <script>
+        window.addEventListener('scroll',(e)=>{
+          const nav = document.querySelector('header');
+          if(window.pageYOffset>0){
+            nav.classList.add("add-shadow");
+          }else{
+            nav.classList.remove("add-shadow");
+          }
+        });
+    </script>
+    <script>
+        $('.nav').nav({
+            // Mobile menu button selector
+            navButton: '.menu',
+            // Sub menu selector (<li>)
+            subMenu: '.nav-submenu',
+            // Open sub menu's on mouse over
+            // when not in mobile mode
+            mouseOver: true,
+            // When clicking/touching a sub menu link, it will open the sub menu...
+            // Not disabling the links will make sub menu's unreachable on touch devices!
+            // A link with [href="#"] will always be disabled, regardless of this setting.
+            // Disable the actual link in a particular mode:
+            //   always|never|mobile|desktop
+            disableSubMenuLink: 'always',
+            // How fast should a sub menu open/close? (ms)
+            slideSpeed: 300
+        });
+    </script>
+    <script>
+      const currentYear = new Date().getFullYear();
+      console.log(currentYear);
+    </script>
+    
+</body>
+</html>
+
+  

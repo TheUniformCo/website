@@ -10,12 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <!-- Top Notification Banner (Auto-Rotates & Hides on Scroll) -->
+  <div class="top-banner" id="topBanner" role="region" aria-label="Store Announcements">
+    <p class="banner-text" id="bannerText">THE 9-TO-9 COLLECTION — NOW LIVE</p>
+  </div>
+
   <!-- Header -->
-  <header class="site-header" id="siteHeader">
+  <header class="site-header has-banner" id="siteHeader">
     <div class="header-container">
       <button class="text-btn menu-toggle" id="menuOpenBtn" aria-label="Open menu">
         menu
@@ -25,9 +30,11 @@
 
       <nav class="desktop-nav">
         <ul>
-          <li><a href="#the-uniform">THE UNIFORM</a></li>
+          <li><a href="#uniform">UNIFORM</a></li>
+          <li><a href="#nine-to-nine">9-TO-9</a></li>
           <li><a href="#thread-club">THREAD CLUB</a></li>
           <li><a href="#accessories">ACCESSORIES</a></li>
+          <li><a href="#shop-the-uniform">SHOP THE UNIFORM</a></li>
         </ul>
       </nav>
 
@@ -47,9 +54,12 @@
     </div>
     <nav class="mobile-nav">
       <ul>
-        <li><a href="#the-uniform">THE UNIFORM</a></li>
+        <li><a href="#uniform">UNIFORM</a></li>
+        <li><a href="#nine-to-nine">9-TO-9</a></li>
         <li><a href="#thread-club">THREAD CLUB</a></li>
         <li><a href="#accessories">ACCESSORIES</a></li>
+        <li><a href="#shop-the-uniform">SHOP THE UNIFORM</a></li>
+        <li><a href="#collections">COLLECTIONS</a></li>
       </ul>
     </nav>
   </aside>
@@ -74,6 +84,58 @@
     </div>
   </aside>
 
+  <!-- Right Drawer: Shop The Uniform (Outfit Bundle) -->
+  <aside class="drawer drawer-right" id="lookDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title" id="lookDrawerTitle">shop the uniform</span>
+      <button class="text-btn" id="lookCloseBtn" aria-label="Close shop the uniform">
+        close
+      </button>
+    </div>
+    <div class="drawer-body" id="lookDrawerBody"></div>
+    <div class="drawer-footer">
+      <div class="cart-total">
+        <span>SELECTED</span>
+        <span class="price" id="lookSelectedTotal">ZAR 0</span>
+      </div>
+      <button class="checkout-btn" id="addSelectedLookBtn">ADD SELECTED TO CART</button>
+    </div>
+  </aside>
+
+  <!-- Center Modal: Color / Size / Quantity Picker -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title" id="modalProductName">PRODUCT</span>
+        <button class="text-btn" id="modalCloseBtn" aria-label="Close modal">close</button>
+      </div>
+      <div class="modal-body">
+        <p class="price modal-price" id="modalProductPrice">ZAR 0</p>
+
+        <div class="option-group" id="modalColorGroup">
+          <label class="option-label">COLOR: <span id="selectedColorLabel">OAT</span></label>
+          <div class="swatch-row" id="modalColorOptions"></div>
+        </div>
+
+        <div class="option-group" id="modalSizeGroup">
+          <label class="option-label">SIZE</label>
+          <div class="size-row" id="modalSizeOptions"></div>
+        </div>
+
+        <div class="option-group">
+          <label class="option-label">QUANTITY</label>
+          <div class="qty-control">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <span id="qtyValue">1</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      </div>
+      <button class="checkout-btn" id="confirmAddBtn">ADD TO CART</button>
+    </div>
+  </div>
+
+  <!-- Shared Backdrop -->
   <div class="backdrop" id="backdrop"></div>
 
   <main>
@@ -81,31 +143,29 @@
     <!-- 1. FULL-BLEED HERO CAROUSEL -->
     <section class="hero-carousel" aria-label="Featured Drops">
       <div class="carousel-track" id="heroTrack">
-        
         <article class="hero-slide active">
-          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85" alt="The New Office Uniform" />
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85" alt="In-House Uniform Basics" />
           <div class="slide-caption">
-            <h1>THE NEW 9-TO-5</h1>
-            <a href="#the-uniform" class="editorial-link">SHOP THE UNIFORM</a>
+            <h1>THE DAILY UNIFORM</h1>
+            <a href="#uniform" class="editorial-link">SHOP UNIFORM</a>
           </div>
         </article>
 
         <article class="hero-slide">
-          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85" alt="The Thread Club South Africa" />
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85" alt="The 9-to-9 Collection" />
+          <div class="slide-caption">
+            <h1>9-TO-9</h1>
+            <a href="#nine-to-nine" class="editorial-link">SHOP 9-TO-9</a>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85" alt="The Thread Club" />
           <div class="slide-caption">
             <h1>THE THREAD CLUB</h1>
             <a href="#thread-club" class="editorial-link">SHOP CAPSULE</a>
           </div>
         </article>
-
-        <article class="hero-slide">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=85" alt="Daily Carry & Accessories" />
-          <div class="slide-caption">
-            <h1>DAILY CARRY</h1>
-            <a href="#accessories" class="editorial-link">SHOP ACCESSORIES</a>
-          </div>
-        </article>
-
       </div>
 
       <div class="carousel-indicators" id="carouselDots">
@@ -115,79 +175,247 @@
       </div>
     </section>
 
-    <!-- 2. SPLIT SHOWCASE -->
-    <section class="split-showcase">
-      <a href="#the-uniform" class="split-card">
-        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85" alt="The Uniform" />
-        <div class="split-label">
-          <span>THE UNIFORM</span>
-          <span>SHOP +</span>
-        </div>
-      </a>
-      <a href="#thread-club" class="split-card">
-        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85" alt="Thread Club" />
-        <div class="split-label">
-          <span>THREAD CLUB</span>
-          <span>SHOP +</span>
-        </div>
-      </a>
-    </section>
-
-    <!-- 3. THE UNIFORM (Workplace-Ready Streetwear with Subtle Details) -->
-    <section class="product-strip" id="the-uniform">
+    <!-- 2. UNIFORM (In-House Basics & Daily Staples — Carousel) -->
+    <section class="product-strip" id="uniform">
       <div class="strip-header">
-        <h2>THE UNIFORM</h2>
+        <h2>UNIFORM</h2>
         <a href="#" class="editorial-link dark">VIEW ALL</a>
       </div>
 
       <div class="product-carousel">
-        <article class="product-card" data-name="MICRO-TYPE BOXY TEE — OAT" data-price="650">
+        <article class="product-card"
+          data-name="BOXY OVERSIZED TEE"
+          data-price="650"
+          data-colors="OAT:#e6dfd3,CHARCOAL:#2b2b2b,ESPRESSO:#3c2e28"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Micro-Type Boxy Tee" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Boxy Oversized Tee" />
+            <button class="bag-add-btn" aria-label="Add Boxy Oversized Tee">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>MICRO-TYPE BOXY TEE — OAT</h3>
+            <h3>BOXY OVERSIZED TEE</h3>
             <span class="price">ZAR 650</span>
           </div>
         </article>
 
-        <article class="product-card" data-name="RELAXED WORKSHIRT — STONE" data-price="1150">
+        <article class="product-card"
+          data-name="BARREL LEG DENIM"
+          data-price="1650"
+          data-colors="WASHED INDIGO:#384759,RAW BLACK:#1a1a1a,ECRU:#ede8de"
+          data-sizes="28,30,32,34,36">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Relaxed Workshirt" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Barrel Leg Denim" />
+            <button class="bag-add-btn" aria-label="Add Barrel Leg Denim">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>RELAXED WORKSHIRT — STONE</h3>
-            <span class="price">ZAR 1,150</span>
+            <h3>BARREL LEG DENIM</h3>
+            <span class="price">ZAR 1,650</span>
           </div>
         </article>
 
-        <article class="product-card" data-name="TONAL HOODIE — CHARCOAL" data-price="1450">
+        <article class="product-card"
+          data-name="MICRO-LOGO HEAVY HOODIE"
+          data-price="1550"
+          data-colors="ESPRESSO:#3c2e28,BLACK:#111111,STONE:#c9c3b8"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" alt="Tonal Hoodie" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" alt="Micro-Logo Heavy Hoodie" />
+            <button class="bag-add-btn" aria-label="Add Micro-Logo Heavy Hoodie">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>TONAL HOODIE — CHARCOAL</h3>
-            <span class="price">ZAR 1,450</span>
-          </div>
-        </article>
-
-        <article class="product-card" data-name="PLEATED STREET TROUSER — ESPRESSO" data-price="1550">
-          <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" alt="Pleated Street Trouser" />
-            <button class="quick-add-btn">+ ADD</button>
-          </div>
-          <div class="product-meta">
-            <h3>PLEATED STREET TROUSER — ESPRESSO</h3>
+            <h3>MICRO-LOGO HEAVY HOODIE</h3>
             <span class="price">ZAR 1,550</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="STRAIGHT-CUT OVERSIZED SWEATPANTS"
+          data-price="1350"
+          data-colors="HEATHER GREY:#9e9e9e,CHARCOAL:#2b2b2b,OAT:#e6dfd3"
+          data-sizes="S,M,L,XL">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" alt="Straight-Cut Oversized Sweatpants" />
+            <button class="bag-add-btn" aria-label="Add Straight-Cut Oversized Sweatpants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>STRAIGHT-CUT OVERSIZED SWEATPANTS</h3>
+            <span class="price">ZAR 1,350</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="TECHNICAL PARKA JACKET"
+          data-price="2450"
+          data-colors="OLIVE:#4b5342,OBSIDIAN:#141414,STONE:#c9c3b8"
+          data-sizes="S,M,L,XL">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Technical Parka Jacket" />
+            <button class="bag-add-btn" aria-label="Add Technical Parka Jacket">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>TECHNICAL PARKA JACKET</h3>
+            <span class="price">ZAR 2,450</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 4. THE THREAD CLUB (Steve Biko, Chris Hani, Mandoza, Brenda Fassie) -->
+    <!-- 3. 9-TO-9 (Curated Office-to-After-Hours Pieces — Carousel) -->
+    <section class="product-strip tinted-strip" id="nine-to-nine">
+      <div class="strip-header">
+        <h2>9-TO-9</h2>
+        <a href="#" class="editorial-link dark">VIEW ALL</a>
+      </div>
+
+      <div class="product-carousel">
+        <article class="product-card"
+          data-name="RELAXED BOXY BLAZER"
+          data-price="2650"
+          data-colors="CHARCOAL:#2b2b2b,ESPRESSO:#3c2e28,STONE:#c9c3b8"
+          data-sizes="S,M,L,XL">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Relaxed Boxy Blazer" />
+            <button class="bag-add-btn" aria-label="Add Relaxed Boxy Blazer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>RELAXED BOXY BLAZER</h3>
+            <span class="price">ZAR 2,650</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="CROPPED CAMP-COLLAR SHIRT"
+          data-price="950"
+          data-colors="CHALK:#f2efe9,SAGE:#7a8471,OBSIDIAN:#141414"
+          data-sizes="S,M,L,XL">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Cropped Camp-Collar Shirt" />
+            <button class="bag-add-btn" aria-label="Add Cropped Camp-Collar Shirt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>CROPPED CAMP-COLLAR SHIRT</h3>
+            <span class="price">ZAR 950</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="PLEATED WIDE-LEG TROUSER"
+          data-price="1550"
+          data-colors="BLACK:#141414,TAUPE:#8c8275,NAVY:#1f2836"
+          data-sizes="28,30,32,34,36">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Pleated Wide-Leg Trouser" />
+            <button class="bag-add-btn" aria-label="Add Pleated Wide-Leg Trouser">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>PLEATED WIDE-LEG TROUSER</h3>
+            <span class="price">ZAR 1,550</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="JACQUARD STATEMENT TIE"
+          data-price="550"
+          data-colors="MONOCHROME:#1c1c1c,BURGUNDY:#592328,OLIVE:#4b5342"
+          data-sizes="ONE SIZE">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589756823695-278bc923f962?auto=format&fit=crop&w=800&q=80" alt="Jacquard Statement Tie" />
+            <button class="bag-add-btn" aria-label="Add Jacquard Statement Tie">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>JACQUARD STATEMENT TIE</h3>
+            <span class="price">ZAR 550</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="WESTERN BUCKLE LEATHER BELT"
+          data-price="790"
+          data-colors="BLACK / SILVER:#141414,ESPRESSO / BRASS:#3c2e28"
+          data-sizes="S/M,L/XL">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80" alt="Western Buckle Leather Belt" />
+            <button class="bag-add-btn" aria-label="Add Western Buckle Leather Belt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>WESTERN BUCKLE LEATHER BELT</h3>
+            <span class="price">ZAR 790</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. THREAD CLUB (4-Image / Product Grid) -->
     <section class="thread-club-section" id="thread-club">
       <div class="strip-header">
         <h2>THREAD CLUB</h2>
@@ -195,10 +423,21 @@
       </div>
 
       <div class="thread-club-grid">
-        <article class="product-card" data-name="STEVE BIKO TEE" data-price="850">
+        <article class="product-card"
+          data-name="STEVE BIKO ARCHIVE TEE"
+          data-price="850"
+          data-colors="VINTAGE BLACK:#1d1d1d,FADED CHARCOAL:#454545"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
             <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Steve Biko Tee" />
-            <button class="quick-add-btn">+ ADD</button>
+            <button class="bag-add-btn" aria-label="Add Steve Biko Tee">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
             <h3>STEVE BIKO TEE</h3>
@@ -206,10 +445,21 @@
           </div>
         </article>
 
-        <article class="product-card" data-name="CHRIS HANI TEE" data-price="850">
+        <article class="product-card"
+          data-name="CHRIS HANI TRIBUTE TEE"
+          data-price="850"
+          data-colors="RAW ECRU:#ede8de,VINTAGE BLACK:#1d1d1d"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
             <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Chris Hani Tee" />
-            <button class="quick-add-btn">+ ADD</button>
+            <button class="bag-add-btn" aria-label="Add Chris Hani Tee">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
             <h3>CHRIS HANI TEE</h3>
@@ -217,10 +467,21 @@
           </div>
         </article>
 
-        <article class="product-card" data-name="MANDOZA TEE" data-price="890">
+        <article class="product-card"
+          data-name="MANDOZA NKALAKATHA TEE"
+          data-price="890"
+          data-colors="ACID ANTHRACITE:#333333,WASHED BLACK:#181818"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
             <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80" alt="Mandoza Tee" />
-            <button class="quick-add-btn">+ ADD</button>
+            <button class="bag-add-btn" aria-label="Add Mandoza Tee">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
             <h3>MANDOZA TEE</h3>
@@ -228,10 +489,21 @@
           </div>
         </article>
 
-        <article class="product-card" data-name="BRENDA FASSIE TEE" data-price="890">
+        <article class="product-card"
+          data-name="BRENDA FASSIE MA-BRRR TEE"
+          data-price="890"
+          data-colors="SUN-FADED BONE:#e8e2d5,CHARCOAL:#2b2b2b"
+          data-sizes="S,M,L,XL">
           <div class="product-img-wrap">
             <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=800&q=80" alt="Brenda Fassie Tee" />
-            <button class="quick-add-btn">+ ADD</button>
+            <button class="bag-add-btn" aria-label="Add Brenda Fassie Tee">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
             <h3>BRENDA FASSIE TEE</h3>
@@ -241,62 +513,186 @@
       </div>
     </section>
 
-    <!-- 5. ACCESSORIES -->
+    <!-- 5. ACCESSORIES (Horizontal Carousel: Watches, Bags, Sunglasses) -->
     <section class="product-strip" id="accessories">
       <div class="strip-header">
         <h2>ACCESSORIES</h2>
         <a href="#" class="editorial-link dark">VIEW ALL</a>
       </div>
 
-      <div class="accessories-grid">
-        <article class="product-card" data-name="UNIFORM CAP — BLACK" data-price="490">
+      <div class="product-carousel">
+        <article class="product-card"
+          data-name="OCTAGON STEEL LINK WATCH"
+          data-price="3200"
+          data-colors="BRUSHED SILVER:#c4c7cc,MATTE BLACK:#1e1e1e"
+          data-sizes="ONE SIZE">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80" alt="Uniform Cap" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Octagon Steel Link Watch" />
+            <button class="bag-add-btn" aria-label="Add Octagon Steel Link Watch">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>UNIFORM CAP — BLACK</h3>
-            <span class="price">ZAR 490</span>
+            <h3>OCTAGON STEEL LINK WATCH</h3>
+            <span class="price">ZAR 3,200</span>
           </div>
         </article>
 
-        <article class="product-card" data-name="COMMUTER SLING — OBSIDIAN" data-price="750">
+        <article class="product-card"
+          data-name="RETRO DIGITAL STEEL WATCH"
+          data-price="1150"
+          data-colors="SILVER:#c4c7cc,GOLD TONE:#c8b07a"
+          data-sizes="ONE SIZE">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Commuter Sling" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80" alt="Retro Digital Steel Watch" />
+            <button class="bag-add-btn" aria-label="Add Retro Digital Steel Watch">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>COMMUTER SLING — OBSIDIAN</h3>
-            <span class="price">ZAR 750</span>
+            <h3>RETRO DIGITAL STEEL WATCH</h3>
+            <span class="price">ZAR 1,150</span>
           </div>
         </article>
 
-        <article class="product-card" data-name="STUDIO TOTE — RAW CANVAS" data-price="550">
+        <article class="product-card"
+          data-name="COMMUTER CROSSBODY BAG"
+          data-price="850"
+          data-colors="OBSIDIAN:#141414,TAUPE:#9a9187"
+          data-sizes="ONE SIZE">
           <div class="product-img-wrap">
-            <img src="https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80" alt="Studio Tote" />
-            <button class="quick-add-btn">+ ADD</button>
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Commuter Crossbody Bag" />
+            <button class="bag-add-btn" aria-label="Add Commuter Crossbody Bag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
-            <h3>STUDIO TOTE — RAW CANVAS</h3>
-            <span class="price">ZAR 550</span>
+            <h3>COMMUTER CROSSBODY BAG</h3>
+            <span class="price">ZAR 850</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="OVERNIGHT DUFFEL BAG"
+          data-price="2100"
+          data-colors="BLACK:#141414,ESPRESSO:#3c2e28"
+          data-sizes="ONE SIZE">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80" alt="Overnight Duffel Bag" />
+            <button class="bag-add-btn" aria-label="Add Overnight Duffel Bag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>OVERNIGHT DUFFEL BAG</h3>
+            <span class="price">ZAR 2,100</span>
+          </div>
+        </article>
+
+        <article class="product-card"
+          data-name="ACETATE FRAME SUNGLASSES"
+          data-price="790"
+          data-colors="JET BLACK:#111111,TORTOISE:#5c3d28"
+          data-sizes="ONE SIZE">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" alt="Acetate Frame Sunglasses" />
+            <button class="bag-add-btn" aria-label="Add Acetate Frame Sunglasses">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-meta">
+            <h3>ACETATE FRAME SUNGLASSES</h3>
+            <span class="price">ZAR 790</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 6. EDITORIAL LOOKBOOK -->
-    <section class="editorial-lookbook">
-      <div class="lookbook-large">
-        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85" alt="Editorial Look 01" />
+    <!-- 6. SHOP THE UNIFORM (4-Image Grid + Interactive Outfit Drawer) -->
+    <section class="shop-look-section" id="shop-the-uniform">
+      <div class="strip-header">
+        <h2>SHOP THE UNIFORM</h2>
       </div>
-      <div class="lookbook-offset">
-        <div class="lookbook-small">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Editorial Look 02" />
-        </div>
-        <div class="lookbook-copy">
-          <h2>OFFICE TO AFTER-HOURS</h2>
-          <a href="#the-uniform" class="editorial-link dark">SHOP DROP 04</a>
-        </div>
+
+      <div class="shop-look-grid">
+        <article class="look-card" data-look="0">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85" alt="Uniform 01" />
+          <button class="shop-look-btn">SHOP THE UNIFORM</button>
+        </article>
+
+        <article class="look-card" data-look="1">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85" alt="Uniform 02" />
+          <button class="shop-look-btn">SHOP THE UNIFORM</button>
+        </article>
+
+        <article class="look-card" data-look="2">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85" alt="Uniform 03" />
+          <button class="shop-look-btn">SHOP THE UNIFORM</button>
+        </article>
+
+        <article class="look-card" data-look="3">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85" alt="Uniform 04" />
+          <button class="shop-look-btn">SHOP THE UNIFORM</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. SHOP BY COLLECTION -->
+    <section class="collections-section" id="collections">
+      <div class="strip-header">
+        <h2>SHOP BY COLLECTION</h2>
+      </div>
+
+      <div class="collections-grid">
+        <a href="#uniform" class="collection-tile">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80" alt="Shop Uniform" />
+          <span class="collection-tile-label">SHOP UNIFORM</span>
+        </a>
+
+        <a href="#nine-to-nine" class="collection-tile">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Shop 9-to-9" />
+          <span class="collection-tile-label">SHOP 9-TO-9</span>
+        </a>
+
+        <a href="#accessories" class="collection-tile">
+          <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=900&q=80" alt="Shop Bags" />
+          <span class="collection-tile-label">SHOP BAGS</span>
+        </a>
+
+        <a href="#thread-club" class="collection-tile">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80" alt="Shop T-Shirts" />
+          <span class="collection-tile-label">SHOP T-SHIRTS</span>
+        </a>
+
+        <a href="#accessories" class="collection-tile">
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80" alt="Shop Watches" />
+          <span class="collection-tile-label">SHOP WATCHES</span>
+        </a>
       </div>
     </section>
 
@@ -310,6 +706,15 @@
       <a href="#">SHIPPING</a>
       <a href="#">RETURNS</a>
     </div>
+
+    <div class="payment-methods" aria-label="Accepted Payment Methods">
+      <span class="pay-badge">VISA</span>
+      <span class="pay-badge">MASTERCARD</span>
+      <span class="pay-badge">APPLE PAY</span>
+      <span class="pay-badge">GOOGLE PAY</span>
+      <span class="pay-badge">PAYFAST</span>
+    </div>
+
     <div class="footer-bottom">
       <span id="copyright"></span>
     </div>
@@ -319,49 +724,87 @@
     // Dynamic Copyright Year
 document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} THE UNIFORM CO.`;
 
-// Header Scroll State
-const header = document.getElementById('siteHeader');
+// =========================================
+// TOP NOTIFICATION BANNER (Auto-Toggle + Hide on Scroll)
+// =========================================
+const bannerAnnouncements = [
+  'THE 9-TO-9 COLLECTION — NOW LIVE',
+  'COMPLIMENTARY NATIONWIDE DELIVERY ON ORDERS OVER ZAR 1,500',
+  'SAME-DAY COURIER IN JOHANNESBURG & PRETORIA BEFORE 12:00',
+  'THE THREAD CLUB ARCHIVE — LIMITED UNITS AVAILABLE'
+];
 
+const topBanner = document.getElementById('topBanner');
+const bannerText = document.getElementById('bannerText');
+const header = document.getElementById('siteHeader');
+let bannerIndex = 0;
+
+setInterval(() => {
+  bannerText.classList.add('fading');
+  setTimeout(() => {
+    bannerIndex = (bannerIndex + 1) % bannerAnnouncements.length;
+    bannerText.textContent = bannerAnnouncements[bannerIndex];
+    bannerText.classList.remove('fading');
+  }, 300);
+}, 4000);
+
+// Scroll Behavior: Close Notification Banner & Switch Header State
 window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 50);
+  const isScrolled = window.scrollY > 40;
+  topBanner.classList.toggle('hidden', isScrolled);
+  header.classList.toggle('has-banner', !isScrolled);
+  header.classList.toggle('scrolled', isScrolled);
 });
 
-// Drawers
+// =========================================
+// OVERLAYS & DRAWERS
+// =========================================
 const menuDrawer = document.getElementById('mobileMenuDrawer');
 const cartDrawer = document.getElementById('cartDrawer');
+const lookDrawer = document.getElementById('lookDrawer');
+const productModal = document.getElementById('productModal');
 const backdrop = document.getElementById('backdrop');
 
-function openDrawer(drawer) {
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  backdrop.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeAllDrawers() {
+function closeAllOverlays() {
   menuDrawer.classList.remove('open');
   menuDrawer.setAttribute('aria-hidden', 'true');
   cartDrawer.classList.remove('open');
   cartDrawer.setAttribute('aria-hidden', 'true');
+  lookDrawer.classList.remove('open');
+  lookDrawer.setAttribute('aria-hidden', 'true');
+  productModal.classList.remove('open');
+  productModal.setAttribute('aria-hidden', 'true');
   backdrop.classList.remove('active');
   document.body.style.overflow = '';
 }
 
-document.getElementById('menuOpenBtn').addEventListener('click', () => openDrawer(menuDrawer));
-document.getElementById('menuCloseBtn').addEventListener('click', closeAllDrawers);
-document.getElementById('cartOpenBtn').addEventListener('click', () => openDrawer(cartDrawer));
-document.getElementById('cartCloseBtn').addEventListener('click', closeAllDrawers);
-backdrop.addEventListener('click', closeAllDrawers);
+function openOverlay(el) {
+  closeAllOverlays();
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('menuOpenBtn').addEventListener('click', () => openOverlay(menuDrawer));
+document.getElementById('menuCloseBtn').addEventListener('click', closeAllOverlays);
+document.getElementById('cartOpenBtn').addEventListener('click', () => openOverlay(cartDrawer));
+document.getElementById('cartCloseBtn').addEventListener('click', closeAllOverlays);
+document.getElementById('lookCloseBtn').addEventListener('click', closeAllOverlays);
+document.getElementById('modalCloseBtn').addEventListener('click', closeAllOverlays);
+backdrop.addEventListener('click', closeAllOverlays);
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeAllDrawers();
+  if (e.key === 'Escape') closeAllOverlays();
 });
 
 menuDrawer.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', closeAllDrawers);
+  link.addEventListener('click', closeAllOverlays);
 });
 
-// Cart Logic (ZAR Currency)
+// =========================================
+// CART STATE (ZAR)
+// =========================================
 const cart = [];
 const cartCountEl = document.getElementById('cartCount');
 const drawerCartCountEl = document.getElementById('drawerCartCount');
@@ -373,8 +816,9 @@ function formatZar(amount) {
 }
 
 function updateCartUI() {
-  cartCountEl.textContent = cart.length;
-  drawerCartCountEl.textContent = cart.length;
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartCountEl.textContent = totalQty;
+  drawerCartCountEl.textContent = totalQty;
 
   if (cart.length === 0) {
     cartBodyEl.innerHTML = '<p class="empty-cart-msg">Your cart is empty.</p>';
@@ -385,12 +829,18 @@ function updateCartUI() {
   let total = 0;
   cartBodyEl.innerHTML = cart
     .map((item, index) => {
-      total += item.price;
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
       return `
         <div class="cart-item-row">
-          <span>${item.name}</span>
-          <span class="price">${formatZar(item.price)}</span>
-          <button onclick="removeFromCart(${index})">remove</button>
+          <div>
+            <div><strong>${item.name}</strong></div>
+            <div class="cart-item-meta">${item.color} / ${item.size} / QTY: ${item.qty}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="price">${formatZar(lineTotal)}</div>
+            <button onclick="removeFromCart(${index})">remove</button>
+          </div>
         </div>
       `;
     })
@@ -404,19 +854,237 @@ window.removeFromCart = function (index) {
   updateCartUI();
 };
 
-document.querySelectorAll('.quick-add-btn').forEach(button => {
-  button.addEventListener('click', (e) => {
+function addItemToCart(newItem) {
+  const existing = cart.find(
+    item =>
+      item.name === newItem.name &&
+      item.color === newItem.color &&
+      item.size === newItem.size
+  );
+  if (existing) {
+    existing.qty += newItem.qty;
+  } else {
+    cart.push(newItem);
+  }
+  updateCartUI();
+}
+
+// =========================================
+// PRODUCT OPTION MODAL (Color, Size, Quantity)
+// =========================================
+let activeProduct = null;
+let selectedColor = '';
+let selectedSize = '';
+let selectedQty = 1;
+
+const modalNameEl = document.getElementById('modalProductName');
+const modalPriceEl = document.getElementById('modalProductPrice');
+const modalColorOptionsEl = document.getElementById('modalColorOptions');
+const selectedColorLabelEl = document.getElementById('selectedColorLabel');
+const modalSizeOptionsEl = document.getElementById('modalSizeOptions');
+const qtyValueEl = document.getElementById('qtyValue');
+
+document.querySelectorAll('.bag-add-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
     const card = e.target.closest('.product-card');
-    cart.push({
-      name: card.dataset.name,
-      price: Number(card.dataset.price)
+    const name = card.dataset.name;
+    const price = Number(card.dataset.price);
+    const colors = card.dataset.colors.split(',').map(entry => {
+      const [label, hex] = entry.split(':');
+      return { label, hex };
     });
-    updateCartUI();
-    openDrawer(cartDrawer);
+    const sizes = card.dataset.sizes.split(',');
+
+    activeProduct = { name, price };
+    selectedColor = colors[0].label;
+    selectedSize = sizes[0];
+    selectedQty = 1;
+
+    modalNameEl.textContent = name;
+    modalPriceEl.textContent = formatZar(price);
+    selectedColorLabelEl.textContent = selectedColor;
+    qtyValueEl.textContent = selectedQty;
+
+    modalColorOptionsEl.innerHTML = colors
+      .map(
+        (c, idx) => `
+          <button type="button"
+            class="color-swatch ${idx === 0 ? 'selected' : ''}"
+            style="background:${c.hex};"
+            data-color="${c.label}"
+            aria-label="${c.label}">
+          </button>
+        `
+      )
+      .join('');
+
+    modalSizeOptionsEl.innerHTML = sizes
+      .map(
+        (s, idx) => `
+          <button type="button"
+            class="size-pill ${idx === 0 ? 'selected' : ''}"
+            data-size="${s}">
+            ${s}
+          </button>
+        `
+      )
+      .join('');
+
+    openOverlay(productModal);
   });
 });
 
-// Hero Carousel (Bottom-Right Indicators Only)
+modalColorOptionsEl.addEventListener('click', (e) => {
+  const swatch = e.target.closest('.color-swatch');
+  if (!swatch) return;
+  modalColorOptionsEl.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  swatch.classList.add('selected');
+  selectedColor = swatch.dataset.color;
+  selectedColorLabelEl.textContent = selectedColor;
+});
+
+modalSizeOptionsEl.addEventListener('click', (e) => {
+  const pill = e.target.closest('.size-pill');
+  if (!pill) return;
+  modalSizeOptionsEl.querySelectorAll('.size-pill').forEach(p => p.classList.remove('selected'));
+  pill.classList.add('selected');
+  selectedSize = pill.dataset.size;
+});
+
+document.getElementById('qtyMinus').addEventListener('click', () => {
+  if (selectedQty > 1) {
+    selectedQty--;
+    qtyValueEl.textContent = selectedQty;
+  }
+});
+
+document.getElementById('qtyPlus').addEventListener('click', () => {
+  selectedQty++;
+  qtyValueEl.textContent = selectedQty;
+});
+
+document.getElementById('confirmAddBtn').addEventListener('click', () => {
+  if (!activeProduct) return;
+  addItemToCart({
+    name: activeProduct.name,
+    price: activeProduct.price,
+    color: selectedColor,
+    size: selectedSize,
+    qty: selectedQty
+  });
+  openOverlay(cartDrawer);
+});
+
+// =========================================
+// SHOP THE UNIFORM (4 Outfits -> Multi-Item Drawer)
+// =========================================
+const looksData = [
+  {
+    title: 'UNIFORM 01 — CLIENT PITCH TO DRINKS',
+    items: [
+      { name: 'RELAXED BOXY BLAZER', color: 'CHARCOAL', price: 2650, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'BOXY OVERSIZED TEE', color: 'OAT', price: 650, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'PLEATED WIDE-LEG TROUSER', color: 'BLACK', price: 1550, sizes: ['28', '30', '32', '34'] },
+      { name: 'OCTAGON STEEL LINK WATCH', color: 'BRUSHED SILVER', price: 3200, sizes: ['ONE SIZE'] }
+    ]
+  },
+  {
+    title: 'UNIFORM 02 — CREATIVE STUDIO',
+    items: [
+      { name: 'CROPPED CAMP-COLLAR SHIRT', color: 'CHALK', price: 950, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'JACQUARD STATEMENT TIE', color: 'MONOCHROME', price: 550, sizes: ['ONE SIZE'] },
+      { name: 'WESTERN BUCKLE LEATHER BELT', color: 'BLACK / SILVER', price: 790, sizes: ['S/M', 'L/XL'] },
+      { name: 'BARREL LEG DENIM', color: 'RAW BLACK', price: 1650, sizes: ['28', '30', '32', '34'] }
+    ]
+  },
+  {
+    title: 'UNIFORM 03 — GALLERY OPENING',
+    items: [
+      { name: 'STEVE BIKO ARCHIVE TEE', color: 'VINTAGE BLACK', price: 850, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'RELAXED BOXY BLAZER', color: 'ESPRESSO', price: 2650, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'ACETATE FRAME SUNGLASSES', color: 'JET BLACK', price: 790, sizes: ['ONE SIZE'] }
+    ]
+  },
+  {
+    title: 'UNIFORM 04 — OFF-DUTY BASICS',
+    items: [
+      { name: 'MICRO-LOGO HEAVY HOODIE', color: 'ESPRESSO', price: 1550, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'STRAIGHT-CUT OVERSIZED SWEATPANTS', color: 'CHARCOAL', price: 1350, sizes: ['S', 'M', 'L', 'XL'] },
+      { name: 'COMMUTER CROSSBODY BAG', color: 'OBSIDIAN', price: 850, sizes: ['ONE SIZE'] },
+      { name: 'RETRO DIGITAL STEEL WATCH', color: 'SILVER', price: 1150, sizes: ['ONE SIZE'] }
+    ]
+  }
+];
+
+const lookDrawerTitleEl = document.getElementById('lookDrawerTitle');
+const lookDrawerBodyEl = document.getElementById('lookDrawerBody');
+const lookSelectedTotalEl = document.getElementById('lookSelectedTotal');
+let currentLookItems = [];
+
+function recalculateLookTotal() {
+  let total = 0;
+  lookDrawerBodyEl.querySelectorAll('.look-check').forEach((cb, i) => {
+    if (cb.checked) total += currentLookItems[i].price;
+  });
+  lookSelectedTotalEl.textContent = formatZar(total);
+}
+
+document.querySelectorAll('.shop-look-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const lookIndex = Number(e.target.closest('.look-card').dataset.look);
+    const look = looksData[lookIndex];
+    currentLookItems = look.items;
+
+    lookDrawerTitleEl.textContent = look.title.toLowerCase();
+    lookDrawerBodyEl.innerHTML = look.items
+      .map(
+        (item, idx) => `
+          <div class="look-item-row">
+            <div class="look-item-left">
+              <input type="checkbox" class="look-check" data-idx="${idx}" checked />
+              <div>
+                <div><strong>${item.name}</strong></div>
+                <div class="cart-item-meta">${item.color}</div>
+                <select class="look-item-select" data-idx="${idx}">
+                  ${item.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <span class="price">${formatZar(item.price)}</span>
+          </div>
+        `
+      )
+      .join('');
+
+    lookDrawerBodyEl.querySelectorAll('.look-check').forEach(cb => {
+      cb.addEventListener('change', recalculateLookTotal);
+    });
+
+    recalculateLookTotal();
+    openOverlay(lookDrawer);
+  });
+});
+
+document.getElementById('addSelectedLookBtn').addEventListener('click', () => {
+  lookDrawerBodyEl.querySelectorAll('.look-check').forEach((cb, idx) => {
+    if (cb.checked) {
+      const item = currentLookItems[idx];
+      const size = lookDrawerBodyEl.querySelector(`.look-item-select[data-idx="${idx}"]`).value;
+      addItemToCart({
+        name: item.name,
+        price: item.price,
+        color: item.color,
+        size,
+        qty: 1
+      });
+    }
+  });
+  openOverlay(cartDrawer);
+});
+
+// =========================================
+// HERO CAROUSEL
+// =========================================
 const slides = document.querySelectorAll('.hero-slide');
 const dots = document.querySelectorAll('.dot');
 let currentSlide = 0;

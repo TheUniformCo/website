@@ -1,181 +1,150 @@
 <!DOCTYPE html>
-<html lang="en" data-scroll="0">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <title>the uniform co.</title>
     <meta name="description" content="Exclusive everyday essentials. Shop custom t-shirts, hoodies, sweats, accessories and more.">
-    <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-    <link href="images/apple-touch-icon.png" rel="apple-touch-icon"/>
-    <link href="images/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
-    <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
-    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+    
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="images/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
+    <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="">
+    <header id="header">
         <a href="/" aria-current="page" class="brand">the uniform co.</a>
-        <div style="display: flex; gap: 24px; height: auto; z-index: 9999; align-items: center;">
-          <button onclick="window.location.href='/cart';" class="cart-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#202020" class="bi bi-bag" viewBox="0 0 16 16">
-                  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
-              </svg>
-          </button>
-          <div class="button">
-            <svg width="24px" height="30px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg">
-              <g>
-                <line x1="0" y1="17" x2="48" y2="17" stroke-width="3" />
-                <line x1="0" y1="31" x2="48" y2="31" stroke-width="3" />
-              </g>
-              
-              <g>
-                <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
-                <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
-              </g>
-            </svg>
-          </div>
+        <div class="header-actions">
+            <a href="/cart" class="cart-icon" aria-label="Shopping cart">
+                <svg xmlns="http://w3.org" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+                </svg>
+            </a>
+            <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg width="24" height="30" viewBox="0 0 48 48" xmlns="http://w3.org">
+                    <g>
+                        <line x1="0" y1="17" x2="48" y2="17" stroke-width="3" />
+                        <line x1="0" y1="31" x2="48" y2="31" stroke-width="3" />
+                    </g>
+                    <g>
+                        <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
+                        <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
+                    </g>
+                </svg>
+            </button>
         </div>
     </header>
+
     <nav class="sidebar" id="sidebar">
         <ul>
-            <li>About</li>
-            <li>Collection</li>
-            <li>Artists</li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#artists">Artists</a></li>
         </ul>
     </nav>
 
-    <div class="parallex-image image1">
-        <div class="hero-text" style="height: auto;">
-          <h1 class="hero-heading">everyday essentials</h1>
-          <button style="height: 36px;font-size: 18px; background: none; border-bottom: 2px solid #fff;">SHOP ALL</button>
+    <main>
+        <section class="parallax-image image1">
+            <div class="hero-text">
+                <h1 class="hero-heading">everyday essentials</h1>
+                <button type="button" class="btn-underline btn-light">SHOP ALL</button>
+            </div>
+        </section>
+
+        <section class="txt-sect txt-dark" id="about">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum voluptatem veniam facilis incidunt provident ipsum, debitis nulla necessitatibus at distinctio sunt repellat odio dolorum officia aut! Molestias id corrupti quia?</p>
+        </section>
+
+        <section class="parallax-image image2"></section>
+
+        <section class="txt-sect txt-light">
+            <h2 class="section-heading">thread club</h2>
+            <p class="section-subtext">Check out our latest summer range - the thread club</p>
+            <button type="button" class="btn-underline btn-dark">SHOP NOW</button>
+        </section>
+
+        <section class="parallax-image image4"></section>
+
+        <section class="txt-sect txt-light" id="collection">
+            <h2 class="section-heading">days collection</h2>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-thumb"></div>
+                    <div class="product-info">
+                        <p class="product-title">Today</p>
+                        <p>R789.99</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-thumb"></div>
+                    <div class="product-info">
+                        <p class="product-title">Thursday</p>
+                        <p>R234.99</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-thumb"></div>
+                    <div class="product-info">
+                        <p class="product-title">Sunday</p>
+                        <p>R1,279.99</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-thumb"></div>
+                    <div class="product-info">
+                        <p class="product-title">Tomorrow</p>
+                        <p>R139.99</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="parallax-image image3"></section>
+
+        <section class="txt-sect txt-dark" id="artists">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto libero voluptas non eius iure architecto sit et? Consectetur, nesciunt corporis distinctio, a ab obcaecati ut labore delectus excepturi, eius ullam!</p>
+        </section>
+    </main>
+
+    <footer class="txt-sect txt-light">
+        <p id="copyright"></p>
+        <div class="payment-icons">
+            <img src="/assets/icons/apple-pay.svg" alt="Apple Pay">
+            <img src="/assets/icons/visa.svg" alt="Visa">
+            <img src="/assets/icons/mastercard.svg" alt="Mastercard" class="icon-wide">
+            <img src="/assets/icons/google-pay.svg" alt="Google Pay">
         </div>
-    </div>
-    <div class="txt-sect">Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum voluptatem veniam facilis incidunt provident ipsum, debitis nulla necessitatibus at distinctio sunt repellat odio dolorum officia aut! Molestias id corrupti quia?</div>
-    <div class="parallex-image image2">
-    <div class="hero-text">
-    </div>
-    </div>
-    <div class="txt-sect" style="background-color: #fff; color: #202020;">
-    <h3 style="height: auto; font-size: 24px; font-weight: 600; margin-bottom: 24px;">thread club</h3>
-    <p style="height: auto;margin-bottom: 36px;">Check out our latest summer range - the thread club</p>
-    <button style="height: 36px;font-size: 18px; background: none; border-bottom: 2px solid #202020;">SHOP NOW</button>
-    
-    </div>
-    <div class="parallex-image image4">
-    <div class="hero-text">
-    </div>
-    </div>
-    <div class="txt-sect" style="background-color: #fff; color: #202020;">
-      <h3 style="height: auto; font-size: 24px; font-weight: 600; margin-bottom: 24px;">days collection</h3>
-      <div style="display: flex; gap: 36px; flex-wrap: wrap; justify-content: space-between;">
+    </footer>
 
-        <div style="border: 1px solid #202020; width: 135px; height: 200px;border-radius: 3px; text-align: left;">
-          <div style="background: #f1f1f1; height: 120px;"></div>
-          <div style="padding: 12px; display: grid; gap: 4px; height: auto;">
-            <p style="font-weight: 500;">Today</p>
-            <p>R789.99</p>
-          </div>
-        </div>
-
-        <div style="border: 1px solid #202020; width: 135px; height: 200px;border-radius: 3px; text-align: left;">
-          <div style="background: #f1f1f1; height: 120px;"></div>
-          <div style="padding: 12px; display: grid; gap: 4px; height: auto;">
-            <p style="font-weight: 500;">Thursday</p>
-            <p>R234.99</p>
-          </div>
-        </div>
-
-
-        <div style="border: 1px solid #202020; width: 135px; height: 200px;border-radius: 3px; text-align: left;">
-          <div style="background: #f1f1f1; height: 120px;"></div>
-          <div style="padding: 12px; display: grid; gap: 4px; height: auto;">
-            <p style="font-weight: 500;">Sunday</p>
-            <p>R1,279.99</p>
-          </div>
-        </div>
-
-        <div style="border: 1px solid #202020; width: 135px; height: 200px;border-radius: 3px; text-align: left;">
-          <div style="background: #f1f1f1; height: 120px;"></div>
-          <div style="padding: 12px; display: grid; gap: 4px; height: auto;">
-            <p style="font-weight: 500;">Tomorrow</p>
-            <p>R139.99</p>
-          </div>
-        </div>
-
-
-      </div>
-
-    </div>
-    <div class="parallex-image image3">
-    <div class="hero-text">
-    </div>
-    </div>
-    <div class="txt-sect">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto libero voluptas non eius iure architecto sit et? Consectetur, nesciunt corporis distinctio, a ab obcaecati ut labore delectus excepturi, eius ullam!</div>
-    <div class="txt-sect" style="background-color: #fff; color: #202020;">
-      
-      <div id="copyright"></div>
-      <div style="display: flex; gap: 12px; height: auto; justify-content: center; align-items: center; margin-top: 24px;"><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 8px;" src="/assets/icons/apple-pay.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 0px 8px;" src="/assets/icons/visa.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 10px;" src="/assets/icons/mastercard.svg" alt=""><img style="height: 36px; border: 1px solid #202020; border-radius: 4px; padding: 2px 8px;" src="/assets/icons/google-pay.svg" alt=""></div>
-    </div>
     <script>
-      const paragraph = `
-      <p>
-        &#169; ${new Date().getFullYear()} THE UNIFORM CO.
-      </p>
-    `;
+        // Dynamic copyright year
+        document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} THE UNIFORM CO.`;
 
-      document.getElementById('copyright').innerHTML = paragraph;
-    </script>
-    <script>
-        const button = document.querySelector('.button');
-        const menu = document.querySelector('.sidebar');
-    
-        button.addEventListener('click', () => {
-          button.classList.toggle('-menu-open');
-          menu.classList.toggle('open');
-     
-        })
-    </script>
-    <script>
-        window.addEventListener('scroll',(e)=>{
-          const nav = document.querySelector('header');
-          if(window.pageYOffset>0){
-            nav.classList.add("add-shadow");
-          }else{
-            nav.classList.remove("add-shadow");
-          }
+        // Mobile sidebar toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.classList.toggle('-menu-open');
+            sidebar.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
         });
+
+        // Header scroll state
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('add-shadow', window.scrollY > 0);
+        }, { passive: true });
     </script>
-    <script>
-        $('.nav').nav({
-            // Mobile menu button selector
-            navButton: '.menu',
-            // Sub menu selector (<li>)
-            subMenu: '.nav-submenu',
-            // Open sub menu's on mouse over
-            // when not in mobile mode
-            mouseOver: true,
-            // When clicking/touching a sub menu link, it will open the sub menu...
-            // Not disabling the links will make sub menu's unreachable on touch devices!
-            // A link with [href="#"] will always be disabled, regardless of this setting.
-            // Disable the actual link in a particular mode:
-            //   always|never|mobile|desktop
-            disableSubMenuLink: 'always',
-            // How fast should a sub menu open/close? (ms)
-            slideSpeed: 300
-        });
-    </script>
-    <script>
-      const currentYear = new Date().getFullYear();
-      console.log(currentYear);
-    </script>
-    
 </body>
 </html>
-
-  

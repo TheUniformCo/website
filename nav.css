@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+
+body {
+  color: #202020;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 400;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  display: flex;
+  position: fixed;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  padding: 24px;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  height: 60px;
+  background: transparent;
+  color: #202020;
+  justify-content: space-between;
+  border-bottom: 1px solid #202020;
+}
+
+header.nav {
+  background-color: #fff;
+}
+
+.brand  {
+  font-size: 24px; 
+  font-weight: 700; 
+  height: auto; 
+  letter-spacing: -1px; 
+  text-decoration: none; 
+  position: relative;
+  color: #202020;
+  z-index: 9999;
+}
+
+.cart-icon {
+  background: none;
+  /*position: relative;
+  font-size: 24px;
+  line-height: 0;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  margin-inline: -6px; */
+}
+
+button, html input[type="button"], input[type="reset"] {
+  border: 0;
+  cursor: pointer;
+  -webkit-appearance: button;
+}
+
+button, input, optgroup, select, textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+
+button, select {
+  text-transform: none;
+}
+
+button {
+  overflow: visible;
+}
+
+.menu {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  color: #202020;
+  background: #fff;
+  transition: 0.2s;
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  visibility: hidden;
+  -webkit-transform: translateY(-100%);
+  transform: translateY(-100%);
+  -webkit-transition: -webkit-transform 0.4s ease-in-out, visibility 0s 0.4s;
+  transition: transform 0.4s ease-in-out, visibility 0s 0.4s;
+}
+.menu.-open {
+  visibility: visible;
+  -webkit-transform: translateY(0%);
+  transform: translateY(0%);
+  -webkit-transition: -webkit-transform 0.4s ease-in-out;
+  transition: transform 0.4s ease-in-out;
+}
+.menu ul {
+  list-style: none;
+  height: inherit;
+}
+.menu li {
+  margin: 20px 0;
+  height: inherit;
+}
+
+.button {
+  box-sizing: border-box;
+  height: 30px;
+  cursor: pointer;
+}
+.button svg {
+  stroke: #000;
+  transition: 0.2s;
+}
+.button svg g:first-child {
+  opacity: 1;
+  transition: opacity 0s 0.2s;
+}
+.button svg g:first-child line {
+  transition: transform 0.2s 0.2s;
+  transform: translateY(0px);
+}
+.button svg g:last-child {
+  opacity: 0;
+  transition: opacity 0s 0.2s;
+}
+.button svg g:last-child line {
+  transition: transform 0.2s;
+  transform: rotate(0deg);
+  transform-origin: center;
+}
+
+.button.-menu-open svg g:first-child {
+  opacity: 0;
+}
+.button.-menu-open svg g:first-child line {
+  transition: transform 0.2s;
+}
+.button.-menu-open svg g:first-child line:first-child {
+  transform: translateY(7px);
+}
+.button.-menu-open svg g:first-child line:last-child {
+  transform: translateY(-7px);
+}
+.button.-menu-open svg g:last-child {
+  opacity: 1;
+}
+.button.-menu-open svg g:last-child line {
+  transition: transform 0.2s 0.2s;
+}
+.button.-menu-open svg g:last-child line:first-child {
+  transform: rotate(45deg);
+}
+.button.-menu-open svg g:last-child line:last-child {
+  transform: rotate(-45deg);
+}
+
+.sidebar{
+  background: #fff;
+  color: #202020;
+  height: 100vh;
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  -webkit-transition: 0.5s ease-in-out;
+  transition: 0.5s ease-in-out;
+}
+
+.sidebar ul li{
+  list-style-type:none;
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+
+.sidebar ul li:hover{
+  color: #202020;
+}
+
+.sidebar.open{
+  top: 60px;
+}

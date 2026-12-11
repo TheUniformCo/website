@@ -1,150 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>the uniform co.</title>
-    <meta name="description" content="Exclusive everyday essentials. Shop custom t-shirts, hoodies, sweats, accessories and more.">
-    
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
-    <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
-    <link href="images/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
-    <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
-    
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>the uniform co.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header id="header">
-        <a href="/" aria-current="page" class="brand">the uniform co.</a>
-        <div class="header-actions">
-            <a href="/cart" class="cart-icon" aria-label="Shopping cart">
-                <svg xmlns="http://w3.org" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
-                </svg>
-            </a>
-            <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                <svg width="24" height="30" viewBox="0 0 48 48" xmlns="http://w3.org">
-                    <g>
-                        <line x1="0" y1="17" x2="48" y2="17" stroke-width="3" />
-                        <line x1="0" y1="31" x2="48" y2="31" stroke-width="3" />
-                    </g>
-                    <g>
-                        <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
-                        <line x1="0" y1="24" x2="48" y2="24" stroke-width="3" />
-                    </g>
-                </svg>
-            </button>
-        </div>
-    </header>
 
-    <nav class="sidebar" id="sidebar">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      <button class="text-btn menu-toggle" id="menuOpenBtn" aria-label="Open menu">
+        menu
+      </button>
+
+      <a href="#" class="logo">the uniform co.</a>
+
+      <nav class="desktop-nav">
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#collection">Collection</a></li>
-            <li><a href="#artists">Artists</a></li>
+          <li><a href="#the-uniform">THE UNIFORM</a></li>
+          <li><a href="#thread-club">THREAD CLUB</a></li>
+          <li><a href="#accessories">ACCESSORIES</a></li>
         </ul>
+      </nav>
+
+      <button class="text-btn cart-toggle" id="cartOpenBtn" aria-label="Open cart">
+        cart(<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Drawer: Mobile Menu -->
+  <aside class="drawer drawer-left" id="mobileMenuDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">menu</span>
+      <button class="text-btn" id="menuCloseBtn" aria-label="Close menu">
+        close
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="#the-uniform">THE UNIFORM</a></li>
+        <li><a href="#thread-club">THREAD CLUB</a></li>
+        <li><a href="#accessories">ACCESSORIES</a></li>
+      </ul>
     </nav>
+  </aside>
 
-    <main>
-        <section class="parallax-image image1">
-            <div class="hero-text">
-                <h1 class="hero-heading">everyday essentials</h1>
-                <button type="button" class="btn-underline btn-light">SHOP ALL</button>
-            </div>
-        </section>
+  <!-- Right Drawer: Cart -->
+  <aside class="drawer drawer-right" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">cart(<span id="drawerCartCount">0</span>)</span>
+      <button class="text-btn" id="cartCloseBtn" aria-label="Close cart">
+        close
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+      <p class="empty-cart-msg">Your cart is empty.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="cart-total">
+        <span>TOTAL</span>
+        <span class="price" id="cartTotal">ZAR 0</span>
+      </div>
+      <button class="checkout-btn">CHECKOUT</button>
+    </div>
+  </aside>
 
-        <section class="txt-sect txt-dark" id="about">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum voluptatem veniam facilis incidunt provident ipsum, debitis nulla necessitatibus at distinctio sunt repellat odio dolorum officia aut! Molestias id corrupti quia?</p>
-        </section>
+  <div class="backdrop" id="backdrop"></div>
 
-        <section class="parallax-image image2"></section>
+  <main>
 
-        <section class="txt-sect txt-light">
-            <h2 class="section-heading">thread club</h2>
-            <p class="section-subtext">Check out our latest summer range - the thread club</p>
-            <button type="button" class="btn-underline btn-dark">SHOP NOW</button>
-        </section>
+    <!-- 1. FULL-BLEED HERO CAROUSEL -->
+    <section class="hero-carousel" aria-label="Featured Drops">
+      <div class="carousel-track" id="heroTrack">
+        
+        <article class="hero-slide active">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85" alt="The New Office Uniform" />
+          <div class="slide-caption">
+            <h1>THE NEW 9-TO-5</h1>
+            <a href="#the-uniform" class="editorial-link">SHOP THE UNIFORM</a>
+          </div>
+        </article>
 
-        <section class="parallax-image image4"></section>
+        <article class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85" alt="The Thread Club South Africa" />
+          <div class="slide-caption">
+            <h1>THE THREAD CLUB</h1>
+            <a href="#thread-club" class="editorial-link">SHOP CAPSULE</a>
+          </div>
+        </article>
 
-        <section class="txt-sect txt-light" id="collection">
-            <h2 class="section-heading">days collection</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <p class="product-title">Today</p>
-                        <p>R789.99</p>
-                    </div>
-                </article>
+        <article class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=85" alt="Daily Carry & Accessories" />
+          <div class="slide-caption">
+            <h1>DAILY CARRY</h1>
+            <a href="#accessories" class="editorial-link">SHOP ACCESSORIES</a>
+          </div>
+        </article>
 
-                <article class="product-card">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <p class="product-title">Thursday</p>
-                        <p>R234.99</p>
-                    </div>
-                </article>
+      </div>
 
-                <article class="product-card">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <p class="product-title">Sunday</p>
-                        <p>R1,279.99</p>
-                    </div>
-                </article>
+      <div class="carousel-indicators" id="carouselDots">
+        <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+        <button class="dot" data-index="1" aria-label="Slide 2"></button>
+        <button class="dot" data-index="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
 
-                <article class="product-card">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <p class="product-title">Tomorrow</p>
-                        <p>R139.99</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="parallax-image image3"></section>
-
-        <section class="txt-sect txt-dark" id="artists">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto libero voluptas non eius iure architecto sit et? Consectetur, nesciunt corporis distinctio, a ab obcaecati ut labore delectus excepturi, eius ullam!</p>
-        </section>
-    </main>
-
-    <footer class="txt-sect txt-light">
-        <p id="copyright"></p>
-        <div class="payment-icons">
-            <img src="/assets/icons/apple-pay.svg" alt="Apple Pay">
-            <img src="/assets/icons/visa.svg" alt="Visa">
-            <img src="/assets/icons/mastercard.svg" alt="Mastercard" class="icon-wide">
-            <img src="/assets/icons/google-pay.svg" alt="Google Pay">
+    <!-- 2. SPLIT SHOWCASE -->
+    <section class="split-showcase">
+      <a href="#the-uniform" class="split-card">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85" alt="The Uniform" />
+        <div class="split-label">
+          <span>THE UNIFORM</span>
+          <span>SHOP +</span>
         </div>
-    </footer>
+      </a>
+      <a href="#thread-club" class="split-card">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85" alt="Thread Club" />
+        <div class="split-label">
+          <span>THREAD CLUB</span>
+          <span>SHOP +</span>
+        </div>
+      </a>
+    </section>
 
-    <script>
-        // Dynamic copyright year
-        document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} THE UNIFORM CO.`;
+    <!-- 3. THE UNIFORM (Workplace-Ready Streetwear with Subtle Details) -->
+    <section class="product-strip" id="the-uniform">
+      <div class="strip-header">
+        <h2>THE UNIFORM</h2>
+        <a href="#" class="editorial-link dark">VIEW ALL</a>
+      </div>
 
-        // Mobile sidebar toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const sidebar = document.getElementById('sidebar');
+      <div class="product-carousel">
+        <article class="product-card" data-name="MICRO-TYPE BOXY TEE — OAT" data-price="650">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Micro-Type Boxy Tee" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>MICRO-TYPE BOXY TEE — OAT</h3>
+            <span class="price">ZAR 650</span>
+          </div>
+        </article>
 
-        menuToggle.addEventListener('click', () => {
-            const isOpen = menuToggle.classList.toggle('-menu-open');
-            sidebar.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', isOpen);
-        });
+        <article class="product-card" data-name="RELAXED WORKSHIRT — STONE" data-price="1150">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Relaxed Workshirt" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>RELAXED WORKSHIRT — STONE</h3>
+            <span class="price">ZAR 1,150</span>
+          </div>
+        </article>
 
-        // Header scroll state
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('add-shadow', window.scrollY > 0);
-        }, { passive: true });
-    </script>
+        <article class="product-card" data-name="TONAL HOODIE — CHARCOAL" data-price="1450">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" alt="Tonal Hoodie" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>TONAL HOODIE — CHARCOAL</h3>
+            <span class="price">ZAR 1,450</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="PLEATED STREET TROUSER — ESPRESSO" data-price="1550">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" alt="Pleated Street Trouser" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>PLEATED STREET TROUSER — ESPRESSO</h3>
+            <span class="price">ZAR 1,550</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. THE THREAD CLUB (Steve Biko, Chris Hani, Mandoza, Brenda Fassie) -->
+    <section class="thread-club-section" id="thread-club">
+      <div class="strip-header">
+        <h2>THREAD CLUB</h2>
+        <a href="#" class="editorial-link dark">VIEW ALL</a>
+      </div>
+
+      <div class="thread-club-grid">
+        <article class="product-card" data-name="STEVE BIKO TEE" data-price="850">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Steve Biko Tee" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>STEVE BIKO TEE</h3>
+            <span class="price">ZAR 850</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="CHRIS HANI TEE" data-price="850">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Chris Hani Tee" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>CHRIS HANI TEE</h3>
+            <span class="price">ZAR 850</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="MANDOZA TEE" data-price="890">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80" alt="Mandoza Tee" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>MANDOZA TEE</h3>
+            <span class="price">ZAR 890</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="BRENDA FASSIE TEE" data-price="890">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=800&q=80" alt="Brenda Fassie Tee" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>BRENDA FASSIE TEE</h3>
+            <span class="price">ZAR 890</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ACCESSORIES -->
+    <section class="product-strip" id="accessories">
+      <div class="strip-header">
+        <h2>ACCESSORIES</h2>
+        <a href="#" class="editorial-link dark">VIEW ALL</a>
+      </div>
+
+      <div class="accessories-grid">
+        <article class="product-card" data-name="UNIFORM CAP — BLACK" data-price="490">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80" alt="Uniform Cap" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>UNIFORM CAP — BLACK</h3>
+            <span class="price">ZAR 490</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="COMMUTER SLING — OBSIDIAN" data-price="750">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Commuter Sling" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>COMMUTER SLING — OBSIDIAN</h3>
+            <span class="price">ZAR 750</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="STUDIO TOTE — RAW CANVAS" data-price="550">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80" alt="Studio Tote" />
+            <button class="quick-add-btn">+ ADD</button>
+          </div>
+          <div class="product-meta">
+            <h3>STUDIO TOTE — RAW CANVAS</h3>
+            <span class="price">ZAR 550</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. EDITORIAL LOOKBOOK -->
+    <section class="editorial-lookbook">
+      <div class="lookbook-large">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85" alt="Editorial Look 01" />
+      </div>
+      <div class="lookbook-offset">
+        <div class="lookbook-small">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Editorial Look 02" />
+        </div>
+        <div class="lookbook-copy">
+          <h2>OFFICE TO AFTER-HOURS</h2>
+          <a href="#the-uniform" class="editorial-link dark">SHOP DROP 04</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#">INSTAGRAM</a>
+      <a href="#">TIKTOK</a>
+      <a href="#">SHIPPING</a>
+      <a href="#">RETURNS</a>
+    </div>
+    <div class="footer-bottom">
+      <span id="copyright"></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Dynamic Copyright Year
+document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} THE UNIFORM CO.`;
+
+// Header Scroll State
+const header = document.getElementById('siteHeader');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Drawers
+const menuDrawer = document.getElementById('mobileMenuDrawer');
+const cartDrawer = document.getElementById('cartDrawer');
+const backdrop = document.getElementById('backdrop');
+
+function openDrawer(drawer) {
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAllDrawers() {
+  menuDrawer.classList.remove('open');
+  menuDrawer.setAttribute('aria-hidden', 'true');
+  cartDrawer.classList.remove('open');
+  cartDrawer.setAttribute('aria-hidden', 'true');
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('menuOpenBtn').addEventListener('click', () => openDrawer(menuDrawer));
+document.getElementById('menuCloseBtn').addEventListener('click', closeAllDrawers);
+document.getElementById('cartOpenBtn').addEventListener('click', () => openDrawer(cartDrawer));
+document.getElementById('cartCloseBtn').addEventListener('click', closeAllDrawers);
+backdrop.addEventListener('click', closeAllDrawers);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeAllDrawers();
+});
+
+menuDrawer.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeAllDrawers);
+});
+
+// Cart Logic (ZAR Currency)
+const cart = [];
+const cartCountEl = document.getElementById('cartCount');
+const drawerCartCountEl = document.getElementById('drawerCartCount');
+const cartBodyEl = document.getElementById('cartBody');
+const cartTotalEl = document.getElementById('cartTotal');
+
+function formatZar(amount) {
+  return `ZAR ${amount.toLocaleString('en-US')}`;
+}
+
+function updateCartUI() {
+  cartCountEl.textContent = cart.length;
+  drawerCartCountEl.textContent = cart.length;
+
+  if (cart.length === 0) {
+    cartBodyEl.innerHTML = '<p class="empty-cart-msg">Your cart is empty.</p>';
+    cartTotalEl.textContent = 'ZAR 0';
+    return;
+  }
+
+  let total = 0;
+  cartBodyEl.innerHTML = cart
+    .map((item, index) => {
+      total += item.price;
+      return `
+        <div class="cart-item-row">
+          <span>${item.name}</span>
+          <span class="price">${formatZar(item.price)}</span>
+          <button onclick="removeFromCart(${index})">remove</button>
+        </div>
+      `;
+    })
+    .join('');
+
+  cartTotalEl.textContent = formatZar(total);
+}
+
+window.removeFromCart = function (index) {
+  cart.splice(index, 1);
+  updateCartUI();
+};
+
+document.querySelectorAll('.quick-add-btn').forEach(button => {
+  button.addEventListener('click', (e) => {
+    const card = e.target.closest('.product-card');
+    cart.push({
+      name: card.dataset.name,
+      price: Number(card.dataset.price)
+    });
+    updateCartUI();
+    openDrawer(cartDrawer);
+  });
+});
+
+// Hero Carousel (Bottom-Right Indicators Only)
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.dot');
+let currentSlide = 0;
+let slideInterval;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === index);
+    dots[i].classList.toggle('active', i === index);
+  });
+  currentSlide = index;
+}
+
+function nextSlide() {
+  showSlide((currentSlide + 1) % slides.length);
+}
+
+function startAutoPlay() {
+  slideInterval = setInterval(nextSlide, 5500);
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    showSlide(Number(dot.dataset.index));
+    clearInterval(slideInterval);
+    startAutoPlay();
+  });
+});
+
+startAutoPlay();
+  </script>
 </body>
 </html>
